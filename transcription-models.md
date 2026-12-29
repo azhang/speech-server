@@ -5,8 +5,9 @@ tests behind that choice, run in December 2026 on an M4 Pro Mac mini with 24 GB 
 
 - **Cohere** has few errors in Chinese, is fast, and got mixed Chinese and English right.
 - **Qwen3-ASR** has slightly fewer errors in Chinese, but takes about twice as long and twice the memory.
-- **The two live models** weren't good enough at Chinese mixed with English. Without one, words don't appear while you
-  are still talking, and `/v1/realtime` doesn't work.
+- **The two live models** aren't reliable enough. Voxtral is the better one, but it sometimes writes English for Chinese
+  speech. Without a live model, words don't appear while you are still talking, and `/v1/realtime`
+  doesn't work.
 
 ## Chinese
 
@@ -20,12 +21,15 @@ without and with added noise (5 dB signal-to-noise).
 | **Cohere Transcribe 2, 8-bit** | 3.2% | 3.4% | 3.9% |
 | SenseVoice Small | 3.3% | 3.1% | 4.2% |
 | Whisper large-v3-turbo | 4.3% | 4.4% | 7.5% |
+| Voxtral Mini 4B Realtime, 4-bit, live | 5.0% | 6.0% | 14.0% |
 | Cohere Transcribe 2 Nano, 8-bit | 5.2% | 4.1% | 6.8% |
 | Nemotron 3.5 ASR Streaming 0.6B, 8-bit, live | 12.1% | 11.6% | 17.6% |
 | faster-whisper base, on the CPU | 16.6% | 15.4% | 25.8% |
 
 Punctuation, traditional or simplified characters, how numbers are written and text in brackets don't count.
-Voxtral Realtime has no score, because its run was stopped early.
+
+Voxtral's errors are uneven. It got 37 of the 80 clean clips fully right (Cohere: 47, Nemotron: 11), but failed completely
+on 3 of all 120: two came out as unrelated English and one came out empty. It also left out punctuation in most clips.
 
 ## Speed and memory
 
@@ -73,7 +77,7 @@ speaking speed.
 | Nemotron 3.5 ASR Streaming 0.6B, 8-bit | under 0.1 s | 0.7 GB |
 | Voxtral Mini 4B Realtime, 4-bit | 0.7 to 0.8 s | 3.1 GB |
 
-Voxtral keeps up with speech, but only just: it works at about 1.5x real time.
+Voxtral keeps up with speech, but only just: it works at about 1.6x real time.
 
 ## Limits of these tests
 
