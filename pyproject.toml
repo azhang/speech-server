@@ -3,6 +3,7 @@ name = "speech-server"
 version = "0.1.0"
 description = "Speech to text, text to speech and speaker-labelled transcripts on a Mac, with mlx-audio"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "mlx-audio[server,stt,tts]",
