@@ -72,6 +72,8 @@ times, [Nemotron 3 Diarization](https://huggingface.co/mlx-community/Nemotron-3-
 each word goes to whoever is most active while it is said. An hour of audio takes about a minute and a half on an
 M4 Pro.
 
+[How Cohere's model compares with others](transcription-models.md), including live ones.
+
 Limits:
 
 - Speakers get numbers, not names, and there can be at most 8.
