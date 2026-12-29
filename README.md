@@ -17,9 +17,9 @@ cd speech-server
 ./install.sh
 ```
 
-The server listens on `http://127.0.0.1:8010`. To use it from other computers, give an address of this Mac and,
-if you like, a port: `./install.sh 100.64.0.1 8010`. **The server has no password**, so only use an address where you
-trust everyone who can reach it, such as a Tailscale address.
+The server listens on `http://127.0.0.1:8010`, which only this Mac can reach. To use it from other computers, read
+[Security](#security) first, then give an address of this Mac and, if you like, a port:
+`./install.sh 100.64.0.1 8010`.
 
 To remove it:
 
@@ -27,6 +27,30 @@ To remove it:
 launchctl bootout gui/$(id -u)/local.mlx-audio
 rm ~/Library/LaunchAgents/local.mlx-audio.plist
 ```
+
+## Security
+
+**The server has no password and no encryption.** Anyone who can reach its port can:
+
+- transcribe audio and make speech, which keeps your Mac busy
+- load and unload models, which can fill its memory
+- find out whether a file exists on your Mac, and use an audio file on it as a voice sample
+
+Websites are a risk too, even with the default address: the server's live (WebSocket) endpoints accept connections from
+any page open in a browser that can reach the port.
+
+Suggestions:
+
+- **Keep the default address if you can.** `transcribe` over SSH works without opening the port. For the API, use an SSH
+  tunnel: `ssh -N -L 8010:127.0.0.1:8010 your-mac`.
+- **For several computers, use a private network** such as Tailscale or WireGuard, and give `install.sh` that network's
+  address. It also encrypts the audio on the way. Use its access rules to allow only the devices that need the port.
+- **Don't use `0.0.0.0`,** which opens the port on every network the Mac joins, and don't forward the port on your
+  router.
+- **If it has to be public,** put a reverse proxy with HTTPS and a login in front of it.
+- **Only download models you trust.** Some come with their own code, and mlx-audio may run it.
+
+To see which address it listens on: `lsof -nP -iTCP:8010 -sTCP:LISTEN`
 
 ## Transcripts with speaker labels
 
@@ -82,3 +106,7 @@ lets Ming 3.0 start playing speech sooner. It is
 uv run pytest
 uv run ruff check
 ```
+
+## License
+
+MIT. The models have their own licenses; see their pages on Hugging Face.

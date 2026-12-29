@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs the speech server and starts it now and at every login.
 # Usage: ./install.sh [address] [port]
-# The server has no password, so only use an address that you trust everyone on, such as a Tailscale address.
+# The server has no password. Read Security in README.md before you use another address than the default.
 set -eu
 cd "$(dirname "$0")"
 dir=$(pwd)
