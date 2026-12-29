@@ -1,0 +1,10 @@
+#!/bin/sh
+# Usage: ./transcribe [number of people] < recording > transcript.txt
+cd "$(dirname "$0")" || exit 1
+export PATH="/opt/homebrew/bin:$PATH"
+if [ -f .env ]; then
+  set -a
+  . ./.env
+  set +a
+fi
+exec .venv/bin/python transcribe.py "$@"

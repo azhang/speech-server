@@ -1,0 +1,21 @@
+[project]
+name = "speech-server"
+version = "0.1.0"
+description = "Speech to text, text to speech and speaker-labelled transcripts on a Mac, with mlx-audio"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mlx-audio[server,stt,tts]",
+]
+
+[tool.uv.sources]
+mlx-audio = { git = "https://github.com/azhang/mlx-audio", rev = "ming-streaming" }
+
+[tool.ruff]
+line-length = 120
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
