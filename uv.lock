@@ -952,7 +952,7 @@ wheels = [
 [[package]]
 name = "mlx-audio"
 version = "0.6.13"
-source = { git = "https://github.com/azhang/mlx-audio?rev=ming-streaming#d6393811a24bd045ca55dbe9aa5e98dec9c07011" }
+source = { git = "https://github.com/Neywa-Labs/mlx-audio?rev=33c69cd1eee5a9bdd6cc4673dd7a86b715f00cae#33c69cd1eee5a9bdd6cc4673dd7a86b715f00cae" }
 dependencies = [
     { name = "anyio" },
     { name = "certifi" },
@@ -1947,7 +1947,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "mlx-audio", extras = ["server", "stt", "tts"], git = "https://github.com/azhang/mlx-audio?rev=ming-streaming" }]
+requires-dist = [{ name = "mlx-audio", extras = ["server", "stt", "tts"], git = "https://github.com/Neywa-Labs/mlx-audio?rev=33c69cd1eee5a9bdd6cc4673dd7a86b715f00cae" }]
 
 [package.metadata.requires-dev]
 dev = [

@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-mlx-audio = { git = "https://github.com/azhang/mlx-audio", rev = "ming-streaming" }
+mlx-audio = { git = "https://github.com/Neywa-Labs/mlx-audio", rev = "33c69cd1eee5a9bdd6cc4673dd7a86b715f00cae" }
 
 [tool.ruff]
 line-length = 120

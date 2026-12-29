@@ -96,9 +96,8 @@ curl http://127.0.0.1:8010/v1/audio/speech -H 'Content-Type: application/json' -
 
 The server works offline, so download a model before you use it: `.venv/bin/hf download <model>`.
 
-mlx-audio comes from [a fork](https://github.com/azhang/mlx-audio/tree/ming-streaming) with one extra change, which
-lets Ming 3.0 start playing speech sooner. It is
-[offered upstream](https://github.com/Neywa-Labs/mlx-audio/pull/1411).
+mlx-audio is pinned to a commit that lets Ming 3.0 [start playing speech sooner](https://github.com/Neywa-Labs/mlx-audio/pull/1411),
+because no release has it yet.
 
 ## Development
 
